@@ -1,0 +1,16 @@
+# Deploiement gratuit du serveur communautaire sur Render (https://render.com).
+# Dans Render : New > Blueprint, choisis le depot qui contient ce fichier.
+# Plan gratuit : le serveur se met en veille apres 15 min sans visite (premier appel ~30 s),
+# et les changements sont effaces si le serveur redemarre (pas de disque sur le plan gratuit).
+services:
+  - type: web
+    name: youss-garage-community
+    runtime: python
+    plan: free
+    rootDir: server
+    buildCommand: "echo pas de dependances"
+    startCommand: "python server.py"
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
