@@ -7,7 +7,6 @@ services:
     name: youss-garage-community
     runtime: python
     plan: free
-    rootDir: server
     buildCommand: "echo pas de dependances"
     startCommand: "python server.py"
     healthCheckPath: /health
